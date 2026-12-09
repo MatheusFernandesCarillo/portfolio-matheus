@@ -1005,8 +1005,8 @@ function openLeadModal(leadId) {
     }
 
     if (deleteLeadButton) {
-        deleteLeadButton.hidden = converted;
-        deleteLeadButton.disabled = converted;
+        deleteLeadButton.hidden = false;
+        deleteLeadButton.disabled = false;
     }
 
     if (saveStatusButton) saveStatusButton.disabled = converted;
@@ -1075,14 +1075,22 @@ deleteLeadButton?.addEventListener("click", async () => {
 
     const lead = getLeadById(currentLeadId);
 
-    if (!lead || lead.status === STATUS.CONVERTED) {
-        showFeedback(
-            modalFeedback,
-            "Solicitações convertidas em projeto não podem ser excluídas.",
-            "error"
-        );
-        return;
-    }
+    if (!lead) return;
+
+        if (lead.status === STATUS.CONVERTED) {
+            const hasLinkedProject = projects.some(
+                project => project.sourceLeadId === lead.id
+            );
+
+            if (hasLinkedProject) {
+                showFeedback(
+                    modalFeedback,
+                    "Esta solicitação ainda está vinculada a um projeto. Exclua o projeto primeiro.",
+                    "error"
+                );
+                return;
+            }
+        }
 
     const confirmed = confirm(
         "Tem certeza que deseja excluir esta solicitação? Esta ação não pode ser desfeita."
@@ -1269,6 +1277,7 @@ function closeProjectDetails() {
 // EXCLUIR PROJETO
 // ========================================
 
+
 async function deleteCurrentProject() {
     if (!currentProjectId) return;
 
@@ -1276,7 +1285,7 @@ async function deleteCurrentProject() {
     if (!project) return;
 
     const confirmed = confirm(
-        `Tem certeza que deseja excluir o projeto "${project.name || "Projeto sem nome"}"? Esta ação não pode ser desfeita.`
+        `Tem certeza que deseja excluir o projeto "${project.name || "Projeto sem nome"}"? A solicitação que originou este projeto também será excluída. Esta ação não pode ser desfeita.`
     );
 
     if (!confirmed) return;
@@ -1290,25 +1299,58 @@ async function deleteCurrentProject() {
     }
 
     try {
-        await deleteDoc(doc(db, "projetos", projectId));
+        let sourceLeadId = null;
+
+        await runTransaction(db, async transaction => {
+            const projectRef = doc(db, "projetos", projectId);
+            const projectSnapshot = await transaction.get(projectRef);
+
+            if (!projectSnapshot.exists()) {
+                throw new Error("Projeto não encontrado no banco de dados.");
+            }
+
+            sourceLeadId = projectSnapshot.data().sourceLeadId || null;
+
+            let leadRef = null;
+
+            if (sourceLeadId) {
+                leadRef = doc(db, "solicitacoes", sourceLeadId);
+                await transaction.get(leadRef);
+            }
+
+            transaction.delete(projectRef);
+
+            if (leadRef) {
+                transaction.delete(leadRef);
+            }
+        });
 
         projects = projects.filter(item => item.id !== projectId);
 
+        if (sourceLeadId) {
+            leads = leads.filter(lead => lead.id !== sourceLeadId);
+        }
+
         closeProjectDetails();
+
         updateDashboard();
+        renderKanban();
         renderProjects();
 
         showFeedback(
             projectsFeedback,
-            "Projeto excluído com sucesso.",
+            sourceLeadId
+                ? "Projeto e solicitação de origem excluídos com sucesso."
+                : "Projeto excluído com sucesso.",
             "success"
         );
+
     } catch (error) {
         console.error("Erro ao excluir projeto:", error);
 
         showFeedback(
             projectsFeedback,
-            "Não foi possível excluir o projeto. Verifique sua conexão e as permissões do Firebase.",
+            "Não foi possível excluir o projeto e sua solicitação. Verifique as permissões do Firebase.",
             "error"
         );
 
@@ -1318,6 +1360,7 @@ async function deleteCurrentProject() {
         }
     }
 }
+
 
 function renderProjectDetails(project) {
     const content = document.getElementById("details-project-content");
