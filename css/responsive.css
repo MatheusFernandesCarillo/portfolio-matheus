@@ -1,0 +1,217 @@
+
+/* ========================================
+   RESPONSIVIDADE
+   Matheus Fernandes — Desenvolvimento Web
+======================================== */
+
+/* TABLETS */
+
+@media (max-width: 1024px) {
+
+    .hero-content {
+        grid-template-columns: 1fr 0.85fr;
+        gap: 35px;
+    }
+
+    .hero h1 {
+        font-size: 54px;
+    }
+
+    .navigation {
+        gap: 22px;
+    }
+
+    .hero-visual {
+        min-height: 350px;
+    }
+
+    .code-preview {
+        font-size: 11px;
+        padding: 25px 18px;
+    }
+
+}
+
+/* TABLETS E CELULARES */
+
+@media (max-width: 768px) {
+
+    .container {
+        width: min(100% - 36px, 560px);
+    }
+
+    section {
+        padding: 80px 0;
+    }
+
+    /* HEADER */
+
+    .header {
+        height: 72px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .navigation {
+        display: none;
+    }
+
+    .header-button {
+        padding: 10px 13px;
+        font-size: 11px;
+    }
+
+    /* HERO */
+
+    .hero {
+        min-height: auto;
+        padding-top: 140px;
+        padding-bottom: 70px;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+
+    .hero-text {
+        max-width: 100%;
+    }
+
+    .availability {
+        margin-bottom: 28px;
+    }
+
+    .hero h1 {
+        font-size: clamp(42px, 9vw, 58px);
+        letter-spacing: -2px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .hero-actions {
+        flex-wrap: wrap;
+    }
+
+    .button-primary,
+    .button-secondary {
+        padding: 15px 18px;
+    }
+
+    .hero-footer {
+        margin-top: 35px;
+        gap: 12px;
+        flex-direction: column;
+    }
+
+    /* VISUAL */
+
+    .hero-visual {
+        min-height: 340px;
+    }
+
+    .visual-card {
+        max-width: 430px;
+    }
+
+    .decoration-one {
+        right: 0;
+    }
+
+    .decoration-two {
+        left: 0;
+    }
+
+    /* SEÇÕES */
+
+    .services h2,
+    .projects h2,
+    .about h2,
+    .contact h2 {
+        font-size: 36px;
+    }
+
+}
+
+/* CELULARES PEQUENOS */
+
+@media (max-width: 480px) {
+
+    .container {
+        width: calc(100% - 32px);
+    }
+
+    .header-button {
+        padding: 9px 11px;
+        gap: 6px;
+        font-size: 10px;
+    }
+
+    .hero {
+        padding-top: 125px;
+    }
+
+    .hero h1 {
+        font-size: 41px;
+        letter-spacing: -2px;
+    }
+
+    .hero-subtitle {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .button-primary,
+    .button-secondary {
+        width: 100%;
+    }
+
+    .hero-visual {
+        min-height: 280px;
+    }
+
+    .code-preview {
+        padding: 20px 14px;
+        font-size: 10px;
+        line-height: 2;
+    }
+
+    .visual-card-header {
+        padding: 14px;
+    }
+
+    .visual-card-footer {
+        padding: 12px 14px;
+    }
+
+    .decoration-one {
+        width: 180px;
+        height: 230px;
+    }
+
+    .decoration-two {
+        width: 120px;
+        height: 150px;
+    }
+
+    .services h2,
+    .projects h2,
+    .about h2,
+    .contact h2 {
+        font-size: 31px;
+    }
+
+}

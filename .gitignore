@@ -1,0 +1,15 @@
+# Dependências
+node_modules/
+
+# Arquivos de ambiente
+.env
+.env.*
+!.env.example
+
+# Configurações locais
+.vscode/
+.DS_Store
+
+# Credenciais privadas Firebase
+serviceAccount*.json
+*-firebase-adminsdk-*.json

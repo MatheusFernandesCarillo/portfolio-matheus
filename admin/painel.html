@@ -1,0 +1,575 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Gestão | Matheus Fernandes</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- LOGIN -->
+    <section id="login-container" class="login-container">
+        <div class="login-card">
+            <div class="login-brand">
+                <span class="brand-symbol">MF.</span>
+                <span>Matheus Fernandes</span>
+            </div>
+
+            <div class="login-heading">
+                <span class="eyebrow">ÁREA ADMINISTRATIVA</span>
+                <h1>Bem-vindo de volta.</h1>
+                <p>Entre para acessar seu painel de gestão.</p>
+            </div>
+
+            <form id="login-form">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" placeholder="seu@email.com" required>
+
+                <label for="password">Senha</label>
+                <input type="password" id="password" placeholder="Sua senha" required>
+
+                <button type="submit" id="login-button">Entrar no painel</button>
+                <p id="login-feedback"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- APLICAÇÃO -->
+    <div id="dashboard-container" hidden>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-symbol">MF.</span>
+                <div>
+                    <strong>Matheus Fernandes</strong>
+                    <small>Workspace</small>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <span class="sidebar-label">WORKSPACE</span>
+
+                <nav class="sidebar-nav">
+                    <a href="#overview" class="nav-link active" data-page="overview">
+                        <span>▦</span>
+                        Visão geral
+                    </a>
+
+                    <a href="#pipeline" class="nav-link" data-page="pipeline">
+                        <span>⌘</span>
+                        Pipeline
+                    </a>
+
+                    <a href="#projects" class="nav-link" data-page="projects">
+                        <span>◈</span>
+                        Projetos
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-user">
+                    <div class="user-avatar">MF</div>
+                    <div>
+                        <strong>Matheus Fernandes</strong>
+                        <small>Administrador</small>
+                    </div>
+                </div>
+
+                <button type="button" id="logout-button" class="logout-button">
+                    Sair da conta
+                </button>
+            </div>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <span class="breadcrumb">
+                        Workspace / <strong id="page-breadcrumb">Visão geral</strong>
+                    </span>
+                    <h1 id="page-title">Visão geral</h1>
+                </div>
+
+                <div class="topbar-actions">
+                    <button type="button" id="refresh-button" class="icon-button" title="Atualizar">↻</button>
+                    <div class="topbar-avatar">MF</div>
+                </div>
+            </header>
+
+            <!-- VISÃO GERAL -->
+            <section id="overview-page" class="page-section">
+
+            
+
+                <section class="overview-section">
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">RESUMO</span>
+                            <h2>Visão da operação</h2>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <article class="stat-card">
+                            <div class="stat-card-top">
+                                <span>Projetos ativos</span>
+                                <span class="stat-icon">◈</span>
+                            </div>
+                            <strong id="active-projects">0</strong>
+                            <small>Trabalhos em andamento</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-card-top">
+                                <span>Novas solicitações</span>
+                                <span class="stat-icon">↗</span>
+                            </div>
+                            <strong id="new-leads">0</strong>
+                            <small>Aguardando atendimento</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-card-top">
+                                <span>Projetos concluídos</span>
+                                <span class="stat-icon">✓</span>
+                            </div>
+                            <strong id="completed-projects">0</strong>
+                            <small>Trabalhos finalizados</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-card-top">
+                                <span>Total de solicitações</span>
+                                <span class="stat-icon">▤</span>
+                            </div>
+                            <strong id="total-leads">0</strong>
+                            <small>Recebidas pelo portfólio</small>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="overview-section">
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">ACOMPANHAMENTO</span>
+                            <h2>Projetos recentes</h2>
+                            <p>Uma visão rápida dos trabalhos em andamento.</p>
+                        </div>
+
+                        <button type="button" class="text-button" id="view-projects-button">
+                            Ver projetos →
+                        </button>
+                    </div>
+
+                    <div id="recent-projects" class="recent-projects">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">◈</div>
+                            <h3>Nenhum projeto cadastrado</h3>
+                            <p>Seus projetos aparecerão aqui assim que você cadastrar o primeiro.</p>
+                            <button type="button" class="secondary-button" id="empty-new-project-button">
+                                Criar primeiro projeto
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="overview-bottom-grid">
+
+                    <section class="overview-panel">
+                        <div class="section-heading">
+                            <div>
+                                <span class="eyebrow">ENTRADAS</span>
+                                <h2>Solicitações recentes</h2>
+                            </div>
+                        </div>
+
+                        <div id="recent-leads">
+                            <div class="empty-state compact">
+                                <p>Nenhuma solicitação recebida ainda.</p>
+                            </div>
+                        </div>
+
+                        <button type="button" class="text-button" id="go-to-pipeline-button">
+                            Acessar pipeline →
+                        </button>
+                    </section>
+
+                    <section class="overview-panel">
+                        <div class="section-heading">
+                            <div>
+                                <span class="eyebrow">PRODUTIVIDADE</span>
+                                <h2>Resumo do pipeline</h2>
+                            </div>
+                        </div>
+
+                        <div class="pipeline-summary">
+                            <div class="summary-row">
+                                <span class="summary-dot new"></span>
+                                <span>Novas</span>
+                                <strong id="summary-new">0</strong>
+                            </div>
+
+                            <div class="summary-row">
+                                <span class="summary-dot progress"></span>
+                                <span>Em atendimento</span>
+                                <strong id="summary-progress">0</strong>
+                            </div>
+
+                            <div class="summary-row">
+                                <span class="summary-dot converted"></span>
+                                <span>Convertidas em projeto</span>
+                                <strong id="summary-converted">0</strong>
+                            </div>
+
+                            <div class="summary-row">
+                                <span class="summary-dot completed"></span>
+                                <span>Concluídas</span>
+                                <strong id="summary-completed">0</strong>
+                            </div>
+
+                            <div class="summary-row">
+                                <span class="summary-dot lost"></span>
+                                <span>Perdidas</span>
+                                <strong id="summary-lost">0</strong>
+                            </div>
+                        </div>
+
+                        <button type="button" class="text-button" id="go-to-pipeline-button-bottom">
+                            Gerenciar solicitações →
+                        </button>
+                    </section>
+
+                </div>
+            </section>
+
+            <!-- PIPELINE -->
+            <section id="pipeline-page" class="page-section" hidden>
+
+                <div class="pipeline-intro">
+                    <div>
+                        <span class="eyebrow">GESTÃO COMERCIAL</span>
+                        <h2>Pipeline de solicitações</h2>
+                        <p>Organize os contatos recebidos e acompanhe cada oportunidade.</p>
+                    </div>
+                </div>
+
+                <div class="pipeline-toolbar">
+                    <div>
+                        <strong id="leads-count">0 solicitações</strong>
+                        <span>no pipeline</span>
+                    </div>
+
+                    <div class="pipeline-filters">
+                        <input type="search" id="search-leads" placeholder="Buscar solicitação...">
+
+                        <select id="filter-status">
+                            <option value="">Todos os status</option>
+                            <option value="Novo">Novas</option>
+                            <option value="Em atendimento">Em atendimento</option>
+                            <option value="Convertido em projeto">Convertidas em projeto</option>
+                            <option value="Concluído">Concluídas</option>
+                            <option value="Perdido">Perdidas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="kanban-board">
+
+                    <section class="kanban-column" data-status="Novo">
+                        <div class="kanban-column-header">
+                            <div>
+                                <div class="kanban-title">
+                                    <span class="kanban-dot new"></span>
+                                    Novas
+                                </div>
+                                <p class="column-description">Aguardando análise</p>
+                            </div>
+                            <span class="kanban-count" id="count-new">0</span>
+                        </div>
+                        <div class="kanban-cards" id="kanban-new"></div>
+                    </section>
+
+                    <section class="kanban-column" data-status="Em atendimento">
+                        <div class="kanban-column-header">
+                            <div>
+                                <div class="kanban-title">
+                                    <span class="kanban-dot progress"></span>
+                                    Em atendimento
+                                </div>
+                                <p class="column-description">Negociação em andamento</p>
+                            </div>
+                            <span class="kanban-count" id="count-progress">0</span>
+                        </div>
+                        <div class="kanban-cards" id="kanban-progress"></div>
+                    </section>
+
+                    <section class="kanban-column" data-status="Convertido em projeto">
+                        <div class="kanban-column-header">
+                            <div>
+                                <div class="kanban-title">
+                                    <span class="kanban-dot converted"></span>
+                                    Convertidos
+                                </div>
+                                <p class="column-description">Viraram projetos</p>
+                            </div>
+                            <span class="kanban-count" id="count-converted">0</span>
+                        </div>
+                        <div class="kanban-cards" id="kanban-converted"></div>
+                    </section>
+
+                    <section class="kanban-column" data-status="Concluído">
+                        <div class="kanban-column-header">
+                            <div>
+                                <div class="kanban-title">
+                                    <span class="kanban-dot completed"></span>
+                                    Concluídas
+                                </div>
+                                <p class="column-description">Oportunidades finalizadas</p>
+                            </div>
+                            <span class="kanban-count" id="count-completed">0</span>
+                        </div>
+                        <div class="kanban-cards" id="kanban-completed"></div>
+                    </section>
+
+                    <section class="kanban-column" data-status="Perdido">
+                        <div class="kanban-column-header">
+                            <div>
+                                <div class="kanban-title">
+                                    <span class="kanban-dot lost"></span>
+                                    Perdidas
+                                </div>
+                                <p class="column-description">Oportunidades encerradas</p>
+                            </div>
+                            <span class="kanban-count" id="count-lost">0</span>
+                        </div>
+                        <div class="kanban-cards" id="kanban-lost"></div>
+                    </section>
+
+                </div>
+
+                <p id="dashboard-feedback"></p>
+            </section>
+
+            <!-- PROJETOS -->
+            <section id="projects-page" class="page-section" hidden>
+
+                <div class="projects-intro">
+                    <div>
+                        <span class="eyebrow">GESTÃO DE ENTREGAS</span>
+                        <h2>Seus projetos</h2>
+                        <p>Gerencie trabalhos contratados, acompanhe o andamento e organize suas entregas.</p>
+                    </div>
+
+                    <button type="button" class="primary-button" id="projects-new-button">
+                        + Novo projeto
+                    </button>
+                </div>
+
+                <div class="projects-toolbar">
+                    <div>
+                        <strong id="projects-count">0 projetos</strong>
+                        <span>registrados no workspace</span>
+                    </div>
+
+                    <select id="filter-project-status">
+                        <option value="">Todos os projetos</option>
+                        <option value="Planejamento">Planejamento</option>
+                        <option value="Em andamento">Em andamento</option>
+                        <option value="Em revisão">Em revisão</option>
+                        <option value="Concluído">Concluídos</option>
+                        <option value="Cancelado">Cancelados</option>
+                    </select>
+                </div>
+
+                <div id="projects-list" class="projects-list">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">◈</div>
+                        <h3>Nenhum projeto cadastrado</h3>
+                        <p>Quando uma solicitação for aceita, você poderá convertê-la em projeto por aqui.</p>
+                    </div>
+                </div>
+
+                <p id="projects-feedback"></p>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- MODAL: SOLICITAÇÃO -->
+    <div id="lead-modal" class="modal-overlay" hidden>
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <span class="eyebrow">SOLICITAÇÃO RECEBIDA</span>
+                    <h2>Detalhes do contato</h2>
+                </div>
+
+                <button type="button" id="close-modal-button" class="modal-close">×</button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="modal-field">
+                    <label>Nome</label>
+                    <p id="modal-lead-name"></p>
+                </div>
+
+                <div class="modal-field">
+                    <label>E-mail</label>
+                    <p id="modal-lead-email"></p>
+                </div>
+
+                <div class="modal-field">
+                    <label>Telefone</label>
+                    <p id="modal-lead-phone"></p>
+                </div>
+
+                <div class="modal-field">
+                    <label>Serviço solicitado</label>
+                    <p id="modal-lead-service"></p>
+                </div>
+
+                <div class="modal-field">
+                    <label>Data de recebimento</label>
+                    <p id="modal-lead-date"></p>
+                </div>
+
+                <div class="modal-field">
+                    <label>Mensagem</label>
+                    <p id="modal-lead-message"></p>
+                </div>
+
+                <div class="modal-field">
+                    <label for="modal-lead-status">Status</label>
+                    <select id="modal-lead-status">
+                        <option value="Novo">Novo</option>
+                        <option value="Em atendimento">Em atendimento</option>
+                        <option value="Convertido em projeto">Convertido em projeto</option>
+                        <option value="Concluído">Concluído</option>
+                        <option value="Perdido">Perdido</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <p id="modal-feedback"></p>
+
+            <div class="modal-actions">
+                <button type="button" id="delete-lead-button" class="danger-button">
+                    Excluir solicitação
+                </button>
+
+                <button type="button" id="convert-lead-button" class="secondary-button">
+                    Converter em projeto
+                </button>
+
+                <button type="button" id="save-status-button" class="primary-button">
+                    Salvar alterações
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MODAL: CADASTRO / EDIÇÃO DE PROJETO -->
+    <div id="project-modal" class="modal-overlay" hidden>
+        <div class="modal-content project-modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <span class="eyebrow">GESTÃO DE PROJETOS</span>
+                    <h2 id="project-modal-title">Novo projeto</h2>
+                </div>
+
+                <button type="button" id="close-project-modal-button" class="modal-close">×</button>
+            </div>
+
+            <form id="project-form">
+
+                <div class="project-form-grid">
+
+                    <div class="project-form-field full">
+                        <label for="project-name">Nome do projeto *</label>
+                        <input type="text" id="project-name" maxlength="120" required placeholder="Ex.: Desenvolvimento de site institucional">
+                    </div>
+
+                    <div class="project-form-field">
+                        <label for="project-client">Cliente *</label>
+                        <input type="text" id="project-client" maxlength="100" required placeholder="Nome do cliente">
+                    </div>
+
+                    <div class="project-form-field">
+                        <label for="project-service">Serviço *</label>
+                        <input type="text" id="project-service" maxlength="80" required placeholder="Ex.: Desenvolvimento web">
+                    </div>
+
+                    <div class="project-form-field">
+                        <label for="project-email">E-mail do cliente</label>
+                        <input type="email" id="project-email" maxlength="150" placeholder="cliente@email.com">
+                    </div>
+
+                    <div class="project-form-field">
+                        <label for="project-phone">Telefone</label>
+                        <input type="text" id="project-phone" maxlength="30" placeholder="Telefone do cliente">
+                    </div>
+
+                    <div class="project-form-field">
+                        <label for="project-deadline">Prazo de entrega</label>
+                        <input type="date" id="project-deadline">
+                    </div>
+
+                    <div class="project-form-field">
+                        <label for="project-value">Valor combinado (R$)</label>
+                        <input type="number" id="project-value" min="0" step="0.01" placeholder="0,00">
+                    </div>
+
+                    <div class="project-form-field">
+                        <label for="project-status">Status *</label>
+                        <select id="project-status" required>
+                            <option value="Planejamento">Planejamento</option>
+                            <option value="Em andamento">Em andamento</option>
+                            <option value="Em revisão">Em revisão</option>
+                            <option value="Concluído">Concluído</option>
+                            <option value="Cancelado">Cancelado</option>
+                        </select>
+                    </div>
+
+                    <div class="project-form-field">
+                        <label for="project-progress">Progresso (%)</label>
+                        <input type="number" id="project-progress" min="0" max="100" value="0">
+                    </div>
+
+                    <div class="project-form-field full">
+                        <label for="project-description">Descrição e observações</label>
+                        <textarea id="project-description" rows="4" maxlength="3000" placeholder="Detalhes, escopo e observações do projeto..."></textarea>
+                    </div>
+
+                </div>
+
+                <p id="project-form-feedback"></p>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancel-project-button" class="secondary-button">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" id="save-project-button" class="primary-button">
+                        Salvar projeto
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="admin.js"></script>
+
+</body>
+</html>
