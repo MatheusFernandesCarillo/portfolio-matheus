@@ -147,36 +147,7 @@ portfolio-matheus/
 
 ---
 
-## 🛠️ Como Executar o Projeto
 
-### 1. Clonar o repositório
-
-```bash
-git clone https://github.com/MatheusFernandesCarillo/portfolio-matheus.git
-```
-
-### 2. Acessar a pasta
-
-```bash
-cd portfolio-matheus
-```
-
-### 3. Executar localmente
-
-Abra a pasta no Visual Studio Code e utilize a extensão **Live Server** para iniciar a aplicação em um servidor local.
-
-### 4. Configuração do Firebase
-
-Para executar a aplicação com seus próprios dados:
-
-- Crie um projeto no Firebase.
-- Configure o Firebase Authentication.
-- Crie o banco de dados Cloud Firestore.
-- Configure as credenciais da aplicação em `js/firebase.js`.
-- Configure as regras de segurança do Firestore.
-- Cadastre o usuário administrador autorizado.
-
----
 
 ## 🚀 Publicação
 
